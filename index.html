@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MIS Extra Credit – Chapter 2: Strategy and Technology</title>
+  <style>
+    :root {
+      --bg: #eef3fb;
+      --card: rgba(255,255,255,0.86);
+      --text: #162033;
+      --muted: #58647a;
+      --line: rgba(30, 60, 114, 0.14);
+      --primary: #1f4d8f;
+      --primary-dark: #173764;
+      --accent: #bcd4ff;
+      --shadow: 0 18px 40px rgba(20, 38, 70, 0.10);
+      --radius: 22px;
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(188, 212, 255, 0.85), transparent 30%),
+        radial-gradient(circle at top right, rgba(31, 77, 143, 0.10), transparent 25%),
+        linear-gradient(180deg, #f8fbff 0%, var(--bg) 48%, #e5edf8 100%);
+      line-height: 1.65;
+    }
+
+    .container {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      background: rgba(248, 251, 255, 0.84);
+      border-bottom: 1px solid rgba(31, 77, 143, 0.10);
+    }
+
+    .topbar-inner {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--primary), #4f82cc);
+      color: white;
+      box-shadow: 0 10px 24px rgba(31, 77, 143, 0.24);
+      font-size: 0.95rem;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 999px;
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      background: rgba(31, 77, 143, 0.08);
+      transform: translateY(-1px);
+    }
+
+    .hero {
+      padding: 56px 0 28px;
+    }
+
+    .hero-wrap {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .hero-card,
+    .side-card,
+    .section-card,
+    .quiz-card,
+    .source-card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.55);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      backdrop-filter: blur(14px);
+    }
+
+    .hero-card {
+      padding: 34px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: -30px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(188, 212, 255, 0.95), rgba(188, 212, 255, 0));
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(31, 77, 143, 0.10);
+      color: var(--primary-dark);
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.3rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      max-width: 760px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 760px;
+      margin: 16px 0 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .btn {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-weight: 800;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #4f82cc);
+      color: white;
+      box-shadow: 0 10px 24px rgba(31, 77, 143, 0.22);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.78);
+      color: var(--primary-dark);
+      border: 1px solid var(--line);
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .side-card {
+      padding: 24px;
+      display: grid;
+      gap: 14px;
+      align-content: start;
+    }
+
+    .mini-stat {
+      padding: 16px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(242,247,255,0.78));
+      border: 1px solid var(--line);
+    }
+
+    .mini-stat .label {
+      color: var(--muted);
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+    }
+
+    .mini-stat .value {
+      margin-top: 6px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    main {
+      padding: 8px 0 56px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    .section-card,
+    .quiz-card,
+    .source-card {
+      padding: 28px;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.55rem;
+      letter-spacing: -0.02em;
+      color: var(--primary-dark);
+    }
+
+    .section-intro {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .overview-grid,
+    .term-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .overview-item,
+    .term {
+      background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(244,248,255,0.82));
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .term::before,
+    .overview-item::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, var(--primary), #8db2ef);
+    }
+
+    .overview-item strong,
+    .term strong {
+      display: block;
+      color: var(--primary-dark);
+      font-size: 1.04rem;
+      margin-bottom: 8px;
+    }
+
+    .highlight {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(31, 77, 143, 0.11), rgba(188, 212, 255, 0.35));
+      border: 1px solid rgba(31, 77, 143, 0.16);
+      font-weight: 700;
+    }
+
+    .quiz-list {
+      display: grid;
+      gap: 18px;
+    }
+
+    .quiz-question {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(241,246,255,0.78));
+    }
+
+    .quiz-question .scenario {
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .quiz-question strong {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--text);
+      font-size: 1.02rem;
+    }
+
+    .quiz-question ul {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+
+    .quiz-question li { margin-bottom: 6px; }
+
+    .answer {
+      margin-top: 12px;
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(20, 106, 63, 0.10);
+      color: #176540;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .explanation {
+      margin-top: 10px;
+      color: var(--muted);
+    }
+
+    .source-list {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .source-list li { margin-bottom: 8px; }
+
+    @media (max-width: 900px) {
+      .hero-wrap,
+      .overview-grid,
+      .term-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-card,
+      .section-card,
+      .quiz-card,
+      .source-card,
+      .side-card {
+        padding: 22px;
+      }
+
+      .nav-links a {
+        padding: 8px 12px;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">MIS</div>
+        <div>Chapter 2 Study Guide</div>
+      </div>
+      <div class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#vocabulary">Vocabulary</a>
+        <a href="#connections">Why It Matters</a>
+        <a href="#quiz">Quiz</a>
+        <a href="#sources">Sources</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="container hero-wrap">
+      <div class="hero-card">
+        <div class="eyebrow">Chapter 2 • Strategy and Technology</div>
+        <h1>Learn how firms use strategy, business processes, and information systems to build competitive advantage.</h1>
+        <p>
+          This chapter focuses on industry structure, Porter’s Five Forces, barriers to entry, switching costs,
+          network effects, value chains, business processes, and the role of information systems in supporting strategy.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#vocabulary">Review Concepts</a>
+          <a class="btn btn-secondary" href="#quiz">Take Practice Quiz</a>
+        </div>
+      </div>
+
+      <aside class="side-card">
+        <div class="mini-stat">
+          <div class="label">Main Goal</div>
+          <div class="value">Sustainable Competitive Advantage</div>
+        </div>
+        <div class="mini-stat">
+          <div class="label">Big Framework</div>
+          <div class="value">Five Forces + Value Chain</div>
+        </div>
+        <div class="mini-stat">
+          <div class="label">Best Reminder</div>
+          <div class="value">Be different in a way you can preserve</div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <main>
+    <div class="container grid">
+      <section class="section-card" id="overview">
+        <h2>Chapter Overview</h2>
+        <p class="section-intro">
+          Chapter 2 explains how firms compete and why some firms earn stronger profits than others. The slides connect
+          industry structure to competitive strategy, then connect strategy to value chains, business processes, and information systems.
+        </p>
+        <div class="overview-grid">
+          <div class="overview-item">
+            <strong>Industry Structure</strong>
+            Use Porter’s Five Forces to understand pressure from rivals, new entrants, substitutes, suppliers, and buyers.
+          </div>
+          <div class="overview-item">
+            <strong>Competitive Advantage</strong>
+            Firms want a sustainable advantage, meaning they outperform rivals in a way that lasts over time.
+          </div>
+          <div class="overview-item">
+            <strong>Value Chain</strong>
+            A firm creates value through linked activities such as inbound logistics, operations, outbound logistics, marketing and sales, and service.
+          </div>
+          <div class="overview-item">
+            <strong>Business Processes + IS</strong>
+            Better processes and better information systems can reduce cost, improve speed, and support the firm’s strategy.
+          </div>
+        </div>
+      </section>
+
+      <section class="section-card" id="vocabulary">
+        <h2>Vocabulary and Key Concepts</h2>
+        <p class="section-intro">These are the Chapter 2 ideas most likely to show up in scenario-based questions.</p>
+
+        <div class="term-grid">
+          <div class="term">
+            <strong>Competitive Advantage (CA)</strong>
+            The ability of a firm to consistently outperform industry peers. A sustainable competitive advantage lasts because rivals cannot easily copy it.
+          </div>
+          <div class="term">
+            <strong>Competitive Strategy</strong>
+            A plan for how a firm will create and preserve a difference from rivals in order to deliver a unique mix of value.
+          </div>
+          <div class="term">
+            <strong>Porter’s Five Forces</strong>
+            An external model used to analyze industry structure through rivalry, threat of new entrants, threat of substitutes, bargaining power of suppliers, and bargaining power of buyers.
+          </div>
+          <div class="term">
+            <strong>Barriers to Entry</strong>
+            Factors that make it hard for a new firm to enter an industry and compete. Higher barriers to entry mean a lower threat of new entrants.
+          </div>
+          <div class="term">
+            <strong>Capital Intensity</strong>
+            The amount of money required to start and compete in an industry. If startup costs are huge, capital intensity is a strong barrier to entry.
+          </div>
+          <div class="term">
+            <strong>Switching Costs</strong>
+            The money, time, effort, or lost connections a customer faces when moving from one product or service to another.
+          </div>
+          <div class="term">
+            <strong>Network Effects</strong>
+            A condition in which a product or service becomes more valuable as more people use it.
+          </div>
+          <div class="term">
+            <strong>Value Chain</strong>
+            The set of activities through which a product or service is created and delivered to customers.
+          </div>
+          <div class="term">
+            <strong>Primary Activities</strong>
+            Revenue-driving activities that directly touch the product or service, such as inbound logistics, operations, outbound logistics, marketing and sales, and service.
+          </div>
+          <div class="term">
+            <strong>Support Activities</strong>
+            Activities that help the business run but do not directly touch the product or service, such as HR, procurement, technology development, and infrastructure.
+          </div>
+          <div class="term">
+            <strong>Business Process</strong>
+            A sequence of related activities used to accomplish a business task, such as placing, assembling, paying for, and shipping an order.
+          </div>
+          <div class="term">
+            <strong>5-Component IS Model</strong>
+            An information system includes hardware, software, data, procedures, and people. Hardware and software are on the computer side, while procedures and people are on the human side, with data acting as a bridge.
+          </div>
+        </div>
+
+        <div class="highlight">
+          Quick exam shortcut: Five Forces tells you how tough the industry is, while strategy explains how one firm might still outperform others inside that industry.
+        </div>
+      </section>
+
+      <section class="section-card" id="connections">
+        <h2>Why These Ideas Matter</h2>
+        <p>
+          This chapter matters because MIS professionals do not just build technology for its own sake. They need to understand what kind of advantage the firm is trying to create, where pressure is coming from in the industry, and which business activities matter most.
+        </p>
+        <p>
+          A firm can use information systems to lower costs, strengthen customer lock-in, improve service, support business processes, or raise barriers to entry. That is why strategy, value chains, business processes, and information systems are linked together instead of being studied separately.
+        </p>
+      </section>
+
+      <section class="quiz-card" id="quiz">
+        <h2>Chapter 2 Practice Quiz</h2>
+        <div class="quiz-list">
+          <div class="quiz-question">
+            <div class="scenario">A student team launches a campus delivery app for late-night snacks. At first, the app gets attention because it is new, but within two months several other teams release similar apps with almost the same features. Prices start falling, and customers switch between apps easily depending on who offers a discount that night.</div>
+            <strong>1. Which force is putting the MOST pressure on profits in this scenario?</strong>
+            <ul>
+              <li>A. Rivalry among existing competitors</li>
+              <li>B. Bargaining power of suppliers</li>
+              <li>C. Threat of substitutes</li>
+              <li>D. Bargaining power of buyers</li>
+            </ul>
+            <div class="answer">Correct Answer: A</div>
+            <div class="explanation">Explanation: The main problem is that many similar competitors are fighting over the same customers, which is rivalry. Supplier power is not the focus because the story is not about restaurants or food vendors forcing tough terms. Substitutes are outside alternatives, while here the pressure comes from direct competing apps. Buyer power matters some, but the strongest issue described is intense rivalry.</div>
+          </div>
+
+          <div class="quiz-question">
+            <div class="scenario">A startup wants to enter the commercial airline industry. The founders quickly realize they would need planes, trained crews, gate access, maintenance systems, and a huge amount of cash before they could even begin competing. They are not mainly worried about customer loyalty yet because they cannot get operating at scale in the first place.</div>
+            <strong>2. Which barrier to entry is MOST clearly described?</strong>
+            <ul>
+              <li>A. Switching costs</li>
+              <li>B. Capital intensity</li>
+              <li>C. Network effects</li>
+              <li>D. Brand reputation</li>
+            </ul>
+            <div class="answer">Correct Answer: B</div>
+            <div class="explanation">Explanation: The scenario stresses the massive amount of money and assets needed to enter the industry, which is capital intensity. Switching costs apply when customers face difficulty moving from one product to another. Network effects involve increasing value as more users join, which is not the main issue here. Brand matters in many industries, but the passage focuses first on the huge startup investment required.</div>
+          </div>
+
+          <div class="quiz-question">
+            <div class="scenario">A group of students uses one shared planning app to manage class schedules, club events, and apartment chores. Everyone likes it because reminders, contacts, and shared files are already inside the app. A rival app is slightly cheaper, but switching would require rebuilding all groups, re-adding members, and moving old files by hand.</div>
+            <strong>3. Which concept BEST explains why users may stay with the current app?</strong>
+            <ul>
+              <li>A. Economies of scale</li>
+              <li>B. Bargaining power of suppliers</li>
+              <li>C. Switching costs</li>
+              <li>D. Vertical integration</li>
+            </ul>
+            <div class="answer">Correct Answer: C</div>
+            <div class="explanation">Explanation: Users would lose time, effort, and existing connections by moving, which are classic switching costs. Economies of scale are about falling average cost as output rises, not customer lock-in. Supplier power concerns pressure from firms that provide inputs. Vertical integration involves owning more parts of the supply chain, which is unrelated to this app-switching problem.</div>
+          </div>
+
+          <div class="quiz-question">
+            <div class="scenario">A new student marketplace for buying and selling used textbooks grows slowly at first. But once more students join, the site becomes much more useful because buyers can find more listings and sellers can reach more potential buyers. After that point, the site becomes much harder for a small new rival to challenge.</div>
+            <strong>4. Which concept BEST explains this increase in value as more users join?</strong>
+            <ul>
+              <li>A. Primary activities</li>
+              <li>B. Network effects</li>
+              <li>C. Buyer bargaining power</li>
+              <li>D. Cost differentiation</li>
+            </ul>
+            <div class="answer">Correct Answer: B</div>
+            <div class="explanation">Explanation: The platform becomes more valuable because more users create more possible matches, which is the idea behind network effects. Primary activities are steps in the value chain, not a reason value rises with more users. Buyer power is not the main idea because the story focuses on platform usefulness, not customer leverage in negotiation. Cost versus differentiation is a broad strategy choice, not the specific phenomenon described here.</div>
+          </div>
+
+          <div class="quiz-question">
+            <div class="scenario">A clothing company studies its own activities and notices that it designs products well, but order fulfillment is slow and customer returns are messy. Managers want to map the firm’s activities from receiving materials all the way to customer support so they can see where value is created and where problems occur.</div>
+            <strong>5. Which framework would be MOST useful for this analysis?</strong>
+            <ul>
+              <li>A. Porter’s Five Forces</li>
+              <li>B. The Hype Cycle</li>
+              <li>C. The value chain model</li>
+              <li>D. The business cycle model</li>
+            </ul>
+            <div class="answer">Correct Answer: C</div>
+            <div class="explanation">Explanation: The value chain helps managers examine linked activities that create and deliver value, from logistics to service. Five Forces looks outward at industry structure rather than inward at internal activities. The Hype Cycle is about how expectations around technology rise and fall. The business cycle concerns the broader economy, not a firm’s internal activity flow.</div>
+          </div>
+
+          <div class="quiz-question">
+            <div class="scenario">At a consumer electronics company, one team writes code for the online store, another team tracks inventory data, and warehouse workers follow clear steps for shipping orders. Customer support staff help buyers after the sale. A manager wants to explain that the system is not just software and hardware but also depends on human actions and instructions.</div>
+            <strong>6. Which statement BEST reflects the 5-component information system model?</strong>
+            <ul>
+              <li>A. The system is mainly hardware and software because people are outside the technology</li>
+              <li>B. The system includes hardware, software, data, procedures, and people working together</li>
+              <li>C. The system includes customers, suppliers, websites, and profits as the five main parts</li>
+              <li>D. The system includes code, screens, passwords, servers, and buildings as the five main parts</li>
+            </ul>
+            <div class="answer">Correct Answer: B</div>
+            <div class="explanation">Explanation: The 5-component model includes hardware, software, data, procedures, and people. Choice A makes the common mistake of ignoring the human side. Choice C names outside stakeholders and outcomes rather than the formal five components. Choice D lists useful items but not the actual framework taught in MIS.</div>
+          </div>
+
+          <div class="quiz-question">
+            <div class="scenario">A grocery chain notices that customers like its app because coupons, saved shopping lists, and delivery tracking all work together smoothly. The app itself does not directly earn much money, but it makes customers more likely to keep using the chain instead of trying other stores. Managers view the app as a strategic tool rather than just a piece of software.</div>
+            <strong>7. Which action is the app MOST likely helping the firm achieve?</strong>
+            <ul>
+              <li>A. Lock in customers and buyers</li>
+              <li>B. Increase supplier bargaining power</li>
+              <li>C. Reduce capital intensity</li>
+              <li>D. Lower the threat of substitutes by regulation</li>
+            </ul>
+            <div class="answer">Correct Answer: A</div>
+            <div class="explanation">Explanation: The app creates convenience and saved information that make customers more likely to stay, which helps lock in buyers. It does not increase supplier power because the story is about customers, not input providers. Capital intensity is about startup investment, not retention. Regulation is not mentioned, so D adds a concept not supported by the scenario.</div>
+          </div>
+
+          <div class="quiz-question">
+            <div class="scenario">A local coffee business has strong drinks and a nice location, but every online order requires employees to retype customer details into a second system before the order can be made. This causes delays, mistakes, and long pickup lines. The owner wants to improve performance without changing the actual menu or target market.</div>
+            <strong>8. Which change would MOST directly support the firm’s strategy in this case?</strong>
+            <ul>
+              <li>A. Raising prices to signal premium quality</li>
+              <li>B. Launching a second brand for cheaper products</li>
+              <li>C. Streamlining the order-handling business process</li>
+              <li>D. Expanding into a new city before fixing operations</li>
+            </ul>
+            <div class="answer">Correct Answer: C</div>
+            <div class="explanation">Explanation: The core problem is a weak business process that creates delay and error, so streamlining the process is the most direct fix. Raising prices changes positioning rather than solving the operational issue. Launching a second brand adds complexity without addressing the bottleneck. Expanding before fixing the current process would likely make the problem worse.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="source-card" id="sources">
+        <h2>Sources</h2>
+        <ul class="source-list">
+          <li>Course slides: <em>Strategy &amp; Technology</em>.</li>
+          <li>Porter, Michael E. materials on competitive strategy and value chains.</li>
+          <li>Kroenke, <em>Experiencing MIS</em>, for the 5-component information system model.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
